@@ -49,8 +49,8 @@ Zones run in the order the sun hits them, finishing around sunrise + 1h,
 while it is still cool:
 
 ```
-Frontyard ──▶ Blackberry Yard ──▶ Backyard ──▶ Sideyard
-   (sun first)                                  (sun last)
+Zone 01 ──▶ Zone 02 ──▶ Zone 03 ──▶ Zone 04
+(sun first)                         (sun last)
         30s gap between zones: pressure settles, 24V supply is not split
 ```
 
@@ -66,10 +66,9 @@ No magic numbers in code.
 ## "Molhar mais" (water more)
 
 Someone in the house says the lawn needs more. Instead of editing a saved
-test event named `Test10min`, the dashboard has zone toggles + a minutes
-slider + one button, like picking rooms on a robot vacuum. Debug GO/STOP
-per zone is there too, for calibration without taking a shower against
-a timer.
+test event, the dashboard has zone toggles + a minutes slider + one button,
+like picking rooms on a robot vacuum. Debug GO/STOP per zone is there too,
+for calibration without taking a shower against a timer.
 
 ## Failure is a feature
 
@@ -102,5 +101,5 @@ Next: install, per-zone area/flow calibration, skip conditions
 
 ## Steal this
 
-MIT. The numbers are for one yard in Vancouver, WA; the fail-safe shape
-is the part worth copying.
+MIT. The numbers are for one yard; the fail-safe shape is the part worth
+copying.
