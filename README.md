@@ -103,3 +103,8 @@ Next: install, per-zone area/flow calibration, skip conditions
 
 MIT. The numbers are for one yard; the fail-safe shape is the part worth
 copying.
+
+## Want one like this?
+
+Open an issue or get in touch. Happy to help you adapt it to your yard, your relay board, and your failure modes.
+
