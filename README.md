@@ -1,11 +1,27 @@
 # ha-sprinkler 💧
 
-**My sprinkler used to phone AWS to ask if it could water the lawn.
-Now it just asks Home Assistant. And if everything breaks, it waters anyway.**
+**Every sprinkler controller is smart until it fails. This one is built to fail by watering.**
 
-A pandemic-era Lambda + Particle Arduino controller, replaced by a Zigbee
-relay board, the Smart Irrigation integration, and a handful of scripts whose
-entire job is to make failure boring.
+## How we got here
+
+It started with the dumb original timer: it watered on schedule, rain or
+shine, and asked no questions. Then came a Rachio — smart, weather-aware,
+and entirely dependent on someone else's cloud, app, and account. When the
+service hiccupped, the lawn paid for it.
+
+So we built a homemade controller. That solved the cloud problem and
+created new ones: maintenance nobody wanted, observability that showed
+intentions rather than facts, and no way to abort a cycle once it started.
+
+Home Assistant's Smart Irrigation integration does the evapotranspiration
+math beautifully — but it is a calculator, not a controller. It does not
+run zones in sun order, it has no fail-safe default when its inputs go
+missing, it does not resume after a reboot mid-cycle, and there is no
+"water more" button for a human standing in the yard.
+
+This project is the delta: a Zigbee relay board, Smart Irrigation for the
+durations, and a handful of scripts whose entire job is to make failure
+boring.
 
 ## The one rule
 
@@ -20,13 +36,13 @@ falls back to watering, never to silence.
 
 | | Before (2020) | After |
 |---|---|---|
-| Brain | AWS Lambda | Home Assistant |
-| Weather | Borrowed browser API keys 😬 | Open-Meteo, free & legal |
-| Actuator | Particle Arduino | MHCOZY Zigbee 4ch relay |
+| Brain | Homemade cloud controller | Home Assistant |
+| Weather | Personal weather station API | Open-Meteo, free & legal |
+| Actuator | Homemade Arduino | MHCOZY Zigbee 4ch relay |
 | Knows it watered? | No, only that it *intended* to | Yes, relay history + logbook |
-| Extra watering | Edit a saved Lambda test event | Pick zones + minutes, press button |
+| Extra watering | Edit a saved test event | Pick zones + minutes, press button |
 | Abort | Not possible | STOP ALL, GO/STOP per zone |
-| Monthly cost | AWS bill | $0 |
+| Monthly cost | Cloud bill | $0 |
 
 ## How a cycle works
 
@@ -50,7 +66,7 @@ No magic numbers in code.
 
 ## "Molhar mais" (water more)
 
-Someone in the house says the lawn needs more. Instead of editing a Lambda
+Someone in the house says the lawn needs more. Instead of editing a saved
 test event named `Test10min`, the dashboard has zone toggles + a minutes
 slider + one button, like picking rooms on a robot vacuum. Debug GO/STOP
 per zone is there too, for calibration without taking a shower against
@@ -73,8 +89,8 @@ whoever turned it on, and sends a push. It is a fuse, not a feature.
 ## What Home Assistant gave us for free
 
 - **Smart Irrigation** for the ET math we did not want to reinvent.
-- **Recorder, history graph, logbook**: facts, not intentions. CloudWatch
-  showed what the Lambda *planned*; HA shows what *ran*.
+- **Recorder, history graph, logbook**: facts, not intentions. The old logs
+  showed what the controller *planned*; HA shows what *ran*.
 - **Helpers** for every tunable, **scripts/automations** for the delta:
   sun-order scheduling, extra watering, abort, watchdog, resume.
 
