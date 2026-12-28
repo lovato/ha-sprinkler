@@ -5,13 +5,12 @@
 ## How we got here
 
 It started with the dumb original timer: it watered on schedule, rain or
-shine, and asked no questions. Then came a Rachio — smart, weather-aware,
-and entirely dependent on someone else's cloud, app, and account. When the
-service hiccupped, the lawn paid for it.
+shine, and asked no questions. A friend had a Rachio and I liked what it
+did, I just did not want to invest in one.
 
-So we built a homemade controller. That solved the cloud problem and
-created new ones: maintenance nobody wanted, observability that showed
-intentions rather than facts, and no way to abort a cycle once it started.
+So we built a homemade controller instead. That created its own problems:
+maintenance nobody wanted, observability that showed intentions rather
+than facts, and no way to abort a cycle once it started.
 
 Home Assistant's Smart Irrigation integration does the evapotranspiration
 math beautifully — but it is a calculator, not a controller. It does not
