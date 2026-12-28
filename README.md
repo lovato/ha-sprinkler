@@ -63,7 +63,7 @@ Everything tunable is a slider in Home Assistant: zone gap, per-zone
 defaults, max minutes per zone, sunrise offset, extra-watering minutes.
 No magic numbers in code.
 
-## "Molhar mais" (water more)
+## When your wife says the lawn needs more water
 
 Someone in the house says the lawn needs more. Instead of editing a saved
 test event, the dashboard has zone toggles + a minutes slider + one button,
