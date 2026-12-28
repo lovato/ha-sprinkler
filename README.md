@@ -81,8 +81,11 @@ for calibration without taking a shower against a timer.
 | Weather API down | Default durations. Water anyway. |
 | Two zones at once | Impossible: device interlock + gap between zones. |
 
-A watchdog also kills any relay left on past the configured cap + 5 min,
-whoever turned it on, and sends a push. It is a fuse, not a feature.
+There are two watchdogs. The software watchdog cuts any relay left on past
+the configured cap + 5 min, whoever turned it on, and sends a push
+notification. The hardware watchdog is the smart plug: cut power to the
+relay board and every relay drops by physics, so the valves close even if
+the relay itself is stuck. It is a fuse, not a feature.
 
 ## What Home Assistant gave us for free
 
@@ -91,6 +94,18 @@ whoever turned it on, and sends a push. It is a fuse, not a feature.
   showed what the controller *planned*; HA shows what *ran*.
 - **Helpers** for every tunable, **scripts/automations** for the delta:
   sun-order scheduling, extra watering, abort, watchdog, resume.
+
+## Bill of materials
+
+| Item | Role |
+|---|---|
+| Home Assistant | Brain, history, dashboard |
+| Smart Irrigation integration via HACS | ET math, Open-Meteo |
+| MHCOZY 4-channel Zigbee relay | Drives 24VAC valves, interlock |
+| Zigbee coordinator / ZHA | Relay link |
+| Zigbee smart plug / outlet | Hard shutdown power-cycle if relay sticks |
+| Existing sprinkler valves + 24VAC transformer | The wet part |
+| Optional: phone with HA app | Watchdog push |
 
 ## Status
 
@@ -107,4 +122,3 @@ copying.
 ## Want one like this?
 
 Open an issue or get in touch. Happy to help you adapt it to your yard, your relay board, and your failure modes.
-
