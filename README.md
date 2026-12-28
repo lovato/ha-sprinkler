@@ -122,3 +122,37 @@ copying.
 ## Want one like this?
 
 Open an issue or get in touch. Happy to help you adapt it to your yard, your relay board, and your failure modes.
+
+## Will it water tomorrow?
+
+The dashboard answers that with a 7-day sprinkling forecast table: for each
+of the next seven days, the forecast rain, max temperature, ET0
+(evapotranspiration), and the planned watering minutes per zone
+(Zone 01 / Zone 02 / Zone 03 / Zone 04), or "skip" when nothing is needed.
+
+Smart Irrigation only knows today's deficit: it tracks each zone's water
+bucket now, not where that bucket is heading. So the forecast card simulates
+the bucket forward day by day. Each morning, a zone with a deficit is planned
+to water enough to cover it, which resets that deficit; then the simulated
+bucket moves by the day's weather:
+
+```
+bucket += rain - ET0
+```
+
+Rain pushes the bucket up and can skip a cycle entirely; a hot, dry stretch
+drains it and the planned minutes grow. The weather comes from the free
+Open-Meteo daily forecast (precipitation, max temperature, and FAO ET0),
+pulled into Home Assistant by a REST sensor that refreshes hourly, so the
+table is recalculated hourly as the forecast changes.
+
+It is an estimate, not a promise: the real cycle still runs off Smart
+Irrigation's actual bucket at dawn. But as a sanity check it is hard to beat
+— if rain is coming, the table says "skip"; if a heat wave is coming, you
+can see the minutes climb days ahead and confirm the system will do the
+right thing before it has to.
+
+If the weather data ever goes missing, the per-zone fallback defaults are
+sliders on the dashboard, defaulting to 10 min per zone, so a zone still
+waters a sane amount instead of not at all.
+
