@@ -95,6 +95,56 @@ the relay itself is stuck. It is a fuse, not a feature.
 - **Helpers** for every tunable, **scripts/automations** for the delta:
   sun-order scheduling, extra watering, abort, watchdog, resume.
 
+## Where Smart Irrigation stops, and this project starts
+
+Smart Irrigation does the hard part well: the evapotranspiration math, the
+per-zone water bucket, and turning weather into a duration. We did not want
+to reinvent any of that, and we are grateful it exists. What follows is the
+layer we built on top of it for our yard — less a list of complaints than a
+set of feature-request candidates that might be useful upstream, in Smart
+Irrigation itself or in Home Assistant more generally.
+
+1. **Sunrise-relative scheduling.** The cycle is planned backwards from
+   sunrise plus a configurable offset, so watering finishes by then rather
+   than starting at a fixed clock time, while the air is still cool and
+   evaporation is low. Zones run in an explicit order by
+   sun exposure — the zones the sun reaches first go first, because zones
+   dry at different rates — with a
+   configurable gap between zones so water pressure can recover.
+2. **Fail-safe fallback.** Per-zone default minutes are used only when the
+   calculation is unavailable. A calculated zero means skip, and is never
+   quietly replaced by a default: unavailable is not the same as
+   zero, and in peak heat one missed day can kill a lawn, so missing data
+   should water while a deliberate zero should not.
+3. **Skip rules as sliders.** Cold days (maximum temperature below a
+   threshold), forecast rain, wind, and a minimum zone runtime are all
+   tunable from the dashboard, so the household can adjust the rules
+   without editing automations. An ET deficit alone would happily
+   water in the middle of winter; these rules are the common-sense veto.
+4. **A 7-day sprinkling forecast.** The dashboard simulates each zone's
+   bucket forward through the coming week's forecast, so "will it water
+   tomorrow?" has a visible answer
+   instead of a guess — a sanity check you can eyeball days ahead.
+5. **Extra watering.** Per-zone toggles plus a minutes slider, for the
+   days someone in the house says the lawn needs more: a human override
+   that does not require editing the automation.
+6. **A watchdog for stuck relays.** A relay left on past its cap is cut
+   off and reported, and the relay board sits behind a smart plug that can
+   hard-shut-down power to every valve at once. A stuck relay is
+   not a nuisance, it is a flood, so the last resort is cutting power.
+7. **Resume after a reboot.** Per-zone "done" flags let an interrupted
+   cycle resume where it left off instead of starting over or being
+   skipped entirely when a reboot lands mid-cycle.
+8. **History and logbook as fact, not intention.** The dashboard shows
+   what actually ran and for how long, which is what you want when you are
+   standing in a dry (or flooded) yard asking what happened. Intention is
+   what the schedule meant to do; history is what the yard actually got.
+
+If any of these would be welcome upstream, we would be happy to help shape
+them into feature requests or pull requests. Until then, they live here as
+automations, scripts, helpers, and dashboard cards on top of Smart
+Irrigation's math.
+
 ## Bill of materials
 
 | Item | Role |
